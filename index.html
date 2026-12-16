@@ -520,6 +520,17 @@ padding: 0;
       }
     }
 
+  
+    /* Christmas artwork already contains the complete hero composition.
+       Hide the separate HTML copy and shrimp overlay on desktop to prevent doubling. */
+    @media (min-width: 641px) {
+      body.christmas-theme:has(.home.active) .hero-copy,
+      body.christmas-theme:has(.home.active) .hero-image,
+      body.christmas-theme:has(.home.active) .hero-star {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
