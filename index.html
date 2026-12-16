@@ -416,7 +416,106 @@ padding: 0;
       .season-image img { display:block; width:100%; height:auto; max-height:220px; object-fit:contain; }
       .season-name { padding:12px 0 0; }
     }
-</style>
+
+    /* Christmas homepage theme, automatically enabled Dec 16-25 */
+    body.christmas-theme:has(.home.active) {
+      --paper: #f7f0e9;
+      --ink: #51434a;
+      --muted: #8a747b;
+      --line: #e5d4d7;
+      --orange: #b97991;
+      --card: #efe2df;
+    }
+    body.christmas-theme:has(.home.active) header {
+      border-bottom-color: #e4cfd5;
+      background: linear-gradient(90deg, #f7f0e9 0%, #f4e5e7 52%, #f7f0e9 100%);
+      position: relative;
+    }
+    body.christmas-theme:has(.home.active) header::after {
+      content: "✧  ·  ✦  ·  ✧";
+      position: absolute;
+      right: 8px;
+      bottom: -24px;
+      color: #c5a77d;
+      font: 15px "Cormorant Garamond", serif;
+      letter-spacing: .28em;
+      pointer-events: none;
+    }
+    body.christmas-theme:has(.home.active) nav a:hover,
+    body.christmas-theme:has(.home.active) .text-link:hover,
+    body.christmas-theme:has(.home.active) .lang-switch button.active {
+      color: #a96780;
+    }
+    body.christmas-theme:has(.home.active) .hero-layout {
+      background-color: #f7f0e9;
+      background-image: linear-gradient(115deg, rgba(247,240,233,.10), rgba(236,211,218,.22)), url("home-hero-wide.png");
+      border-bottom: 1px solid rgba(201,173,128,.38);
+    }
+    body.christmas-theme:has(.home.active) .hero-layout::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 87% 15%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 91% 22%, rgba(201,173,128,.78) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 80% 82%, rgba(255,255,255,.72) 0 1px, transparent 2px),
+        linear-gradient(135deg, transparent 0 72%, rgba(236,211,218,.14) 100%);
+    }
+    body.christmas-theme:has(.home.active) .hero-layout::after {
+      content: "✧   ✦   ·";
+      position: absolute;
+      z-index: 2;
+      right: 5.5%;
+      bottom: 8%;
+      color: rgba(180,143,111,.9);
+      font: 22px "Cormorant Garamond", serif;
+      letter-spacing: .35em;
+      pointer-events: none;
+    }
+    body.christmas-theme:has(.home.active) .hero-copy .eyebrow,
+    body.christmas-theme:has(.home.active) .hero-signature {
+      color: #ad7188;
+    }
+    body.christmas-theme:has(.home.active) .hero-signature::after {
+      background: #c49a85;
+    }
+    body.christmas-theme:has(.home.active) .whats-new-section .page-title,
+    body.christmas-theme:has(.home.active) .news-entry {
+      border-color: #e5d4d7;
+    }
+    body.christmas-theme:has(.home.active) .whats-new-section .page-title h2 {
+      color: #a96780;
+    }
+    body.christmas-theme:has(.home.active) footer {
+      border-top-color: #e5d4d7;
+      background: linear-gradient(90deg, #f7f0e9, #f4e5e7);
+    }
+    @media (max-width: 640px) {
+      body.christmas-theme:has(.home.active) header::after {
+        right: 2px;
+        bottom: -19px;
+        font-size: 12px;
+      }
+      body.christmas-theme:has(.home.active) .hero-layout {
+        background-image: none;
+        background-color: #f7f0e9;
+      }
+      body.christmas-theme:has(.home.active) .hero-layout::before {
+        background:
+          linear-gradient(180deg, rgba(247,240,233,.10), rgba(236,211,218,.16)),
+          radial-gradient(circle at 88% 12%, rgba(255,255,255,.68) 0 1px, transparent 2px),
+          radial-gradient(circle at 12% 88%, rgba(201,173,128,.7) 0 1px, transparent 2px);
+      }
+      body.christmas-theme:has(.home.active) .hero-layout::after {
+        right: 5%;
+        bottom: 5%;
+        font-size: 17px;
+      }
+    }
+
+  </style>
 </head>
 <body>
   <header class="shell">
@@ -782,6 +881,16 @@ padding: 0;
     route();
 
     window.addEventListener("hashchange", route);
+  </script>
+
+  <script>
+    // Show the seasonal homepage treatment from Dec 16 through Dec 25.
+    // It returns to the regular design automatically on Dec 26.
+    (function () {
+      const now = new Date();
+      const christmasSeason = now.getMonth() === 11 && now.getDate() >= 16 && now.getDate() <= 25;
+      document.body.classList.toggle("christmas-theme", christmasSeason);
+    })();
   </script>
 </body>
 </html>
