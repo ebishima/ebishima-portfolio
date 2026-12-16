@@ -500,9 +500,25 @@ padding: 0;
         bottom: -20px;
         font-size: 12px;
       }
+      body.christmas-theme:has(.home.active) header {
+        background: #f8e9dc;
+        border-bottom: 0;
+      }
       body.christmas-theme:has(.home.active) .hero-layout {
         background-image: none;
-        background-color: #f0dce0;
+        background-color: #f8e9dc;
+        padding: 0;
+      }
+      body.christmas-theme:has(.home.active) .hero-copy,
+      body.christmas-theme:has(.home.active) .hero-image,
+      body.christmas-theme:has(.home.active) .hero-star {
+        display: none !important;
+      }
+      body.christmas-theme:has(.home.active) .mobile-hero-art {
+        display: block;
+        width: 100% !important;
+        height: auto;
+        margin: 0;
       }
       body.christmas-theme:has(.home.active) .hero-layout::before {
         background:
@@ -553,7 +569,7 @@ padding: 0;
           <p class="intro" data-ja="日常の小さな発見を、グラフィックやイラストに。" data-en="Turning everyday discoveries into graphics and illustrations.">日常の小さな発見を、グラフィックやイラストに。</p>
           <p class="hero-signature">えびしま</p>
         </div>
-        <img class="mobile-hero-art" src="ebishima-mobile-bg.png" alt="エビとミッドセンチュリーの幾何学模様">
+        <img class="mobile-hero-art" src="home-hero-wide.png" alt="エビとミッドセンチュリーの幾何学模様">
         <img class="hero-image" src="home-shrimp-overlay.png" alt="オレンジ色のエビのイラスト">
         <div class="hero-star" aria-hidden="true"><i></i><i></i><b></b></div>
       </div>
